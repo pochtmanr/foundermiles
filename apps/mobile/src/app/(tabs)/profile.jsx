@@ -31,6 +31,7 @@ import {
 } from "lucide-react-native";
 import { FontAwesome } from "@expo/vector-icons";
 import * as WebBrowser from "expo-web-browser";
+import * as AppleAuthentication from "expo-apple-authentication";
 import Constants from "expo-constants";
 import { ScrollShadow, useToast, Toast } from "heroui-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -77,17 +78,73 @@ export default function ProfileScreen() {
   };
   const iconColor = isDark ? colors.secondary : colors.icon;
 
-  // OAuth Sign In
-  const handleOAuthSignIn = async (provider) => {
+  // Native Apple Sign In
+  const handleAppleSignIn = async () => {
     setIsSigningIn(true);
-    setSigningInProvider(provider);
+    setSigningInProvider("apple");
+
+    try {
+      const credential = await AppleAuthentication.signInAsync({
+        requestedScopes: [
+          AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+          AppleAuthentication.AppleAuthenticationScope.EMAIL,
+        ],
+      });
+
+      if (credential.identityToken) {
+        const { data, error } = await supabase.auth.signInWithIdToken({
+          provider: "apple",
+          token: credential.identityToken,
+        });
+
+        if (error) throw error;
+
+        // Update profile with Apple name if provided (only on first sign in)
+        if (credential.fullName?.givenName && data?.user) {
+          const fullName = [credential.fullName.givenName, credential.fullName.familyName]
+            .filter(Boolean)
+            .join(" ");
+
+          if (fullName) {
+            await supabase.from("profiles").upsert({
+              id: data.user.id,
+              username: fullName,
+              updated_at: new Date().toISOString(),
+            });
+          }
+        }
+      }
+    } catch (error) {
+      if (error.code === "ERR_REQUEST_CANCELED") {
+        // User cancelled - don't show error
+        return;
+      }
+      console.error("Apple sign in error:", error);
+      toast.show({
+        component: (props) => (
+          <Toast variant="danger" {...props}>
+            <Toast.Title>Sign In Failed</Toast.Title>
+            <Toast.Description>Could not sign in with Apple. Please try again.</Toast.Description>
+          </Toast>
+        ),
+      });
+    } finally {
+      setIsSigningIn(false);
+      setSigningInProvider(null);
+    }
+  };
+
+  // Google OAuth Sign In
+  const handleGoogleSignIn = async () => {
+    setIsSigningIn(true);
+    setSigningInProvider("google");
 
     try {
       const scheme = Constants.expoConfig?.scheme || "foundmiles";
       const redirectUrl = `${scheme}://auth/callback`;
 
       const { data, error } = await supabase.auth.signInWithOAuth({
-        provider,
+        provider: "google",
         options: {
           redirectTo: redirectUrl,
           skipBrowserRedirect: true,
@@ -117,12 +174,12 @@ export default function ProfileScreen() {
         }
       }
     } catch (error) {
-      console.error(`${provider} sign in error:`, error);
+      console.error("Google sign in error:", error);
       toast.show({
         component: (props) => (
           <Toast variant="danger" {...props}>
             <Toast.Title>Sign In Failed</Toast.Title>
-            <Toast.Description>Could not sign in with {provider === "google" ? "Google" : "Apple"}.</Toast.Description>
+            <Toast.Description>Could not sign in with Google. Please try again.</Toast.Description>
           </Toast>
         ),
       });
@@ -306,7 +363,7 @@ export default function ProfileScreen() {
             <View style={{ marginBottom: 32 }}>
               {/* Google Sign In */}
               <TouchableOpacity
-                onPress={() => handleOAuthSignIn("google")}
+                onPress={handleGoogleSignIn}
                 disabled={isSigningIn}
                 style={{
                   backgroundColor: colors.surface,
@@ -339,13 +396,13 @@ export default function ProfileScreen() {
                 )}
               </TouchableOpacity>
 
-              {/* Apple Sign In (iOS only) */}
+              {/* Apple Sign In (iOS only) - Native implementation */}
               {Platform.OS === "ios" && (
                 <TouchableOpacity
-                  onPress={() => handleOAuthSignIn("apple")}
+                  onPress={handleAppleSignIn}
                   disabled={isSigningIn}
                   style={{
-                    backgroundColor: colors.accent,
+                    backgroundColor: "#000000",
                     borderRadius: 24,
                     padding: 18,
                     flexDirection: "row",
@@ -355,15 +412,15 @@ export default function ProfileScreen() {
                   }}
                 >
                   {isSigningIn && signingInProvider === "apple" ? (
-                    <ActivityIndicator size="small" color={colors.accentForeground} />
+                    <ActivityIndicator size="small" color="#FFFFFF" />
                   ) : (
                     <>
-                      <FontAwesome name="apple" size={22} color={colors.accentForeground} style={{ marginRight: 12 }} />
+                      <FontAwesome name="apple" size={22} color="#FFFFFF" style={{ marginRight: 12 }} />
                       <Text
                         style={{
                           fontFamily: "Montserrat_600SemiBold",
                           fontSize: 16,
-                          color: colors.accentForeground,
+                          color: "#FFFFFF",
                         }}
                       >
                         Continue with Apple

@@ -50,6 +50,7 @@ import * as Calendar from "expo-calendar";
 import * as Clipboard from "expo-clipboard";
 import { useAppTheme } from "../../utils/theme";
 import Avatar, { AvatarStack } from "../../components/Avatar";
+import AddToWalletButton from "../../components/AddToWalletButton";
 import { supabase } from "../../lib/supabase";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
@@ -852,6 +853,34 @@ export default function EventDetailScreen() {
                 </>
               )}
             </TouchableOpacity>
+
+            {/* Apple Wallet Button - Only shown when user has joined */}
+            {event.is_joined && Platform.OS === "ios" && (
+              <AddToWalletButton
+                event={event}
+                style={{ marginTop: 12 }}
+                onSuccess={() => {
+                  toast.show({
+                    component: (props) => (
+                      <Toast variant="success" {...props}>
+                        <Toast.Title>Added to Wallet</Toast.Title>
+                        <Toast.Description>Your event pass is now in Apple Wallet</Toast.Description>
+                      </Toast>
+                    ),
+                  });
+                }}
+                onError={(error) => {
+                  toast.show({
+                    component: (props) => (
+                      <Toast variant="danger" {...props}>
+                        <Toast.Title>Error</Toast.Title>
+                        <Toast.Description>Could not add pass to wallet</Toast.Description>
+                      </Toast>
+                    ),
+                  });
+                }}
+              />
+            )}
 
           </View>
         </ScrollView>
