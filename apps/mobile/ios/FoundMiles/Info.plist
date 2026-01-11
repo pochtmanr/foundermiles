@@ -4,6 +4,8 @@
   <dict>
     <key>CADisableMinimumFrameDurationOnPhone</key>
     <true/>
+    <key>CFBundleAllowMixedLocalizations</key>
+    <true/>
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
@@ -19,7 +21,7 @@
     <key>CFBundlePackageType</key>
     <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.0</string>
+    <string>1.0.1</string>
     <key>CFBundleSignature</key>
     <string>????</string>
     <key>CFBundleURLTypes</key>
@@ -33,7 +35,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>2</string>
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
     <key>LSMinimumSystemVersion</key>
@@ -64,9 +66,9 @@
     <key>NSLocalNetworkUsageDescription</key>
     <string>This app uses the local network to connect to the development server.</string>
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>We need your location to track your runs in the background.</string>
+    <string>We need your location to track your runs even when the app is in the background.</string>
     <key>NSLocationAlwaysUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your location</string>
+    <string>We need your location to track your runs even when the app is in the background.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>We need your location to track your runs and show nearby events.</string>
     <key>NSMicrophoneUsageDescription</key>
@@ -87,6 +89,8 @@
     <true/>
     <key>UIBackgroundModes</key>
     <array>
+      <string>location</string>
+      <string>fetch</string>
       <string>audio</string>
     </array>
     <key>UILaunchStoryboardName</key>
