@@ -10,6 +10,7 @@ import {
   ActionSheetIOS,
   Alert,
   TouchableOpacity,
+  useWindowDimensions,
 } from "react-native";
 import { Image } from "expo-image";
 import { StatusBar } from "expo-status-bar";
@@ -39,10 +40,15 @@ import { supabase } from "../../lib/supabase";
 export default function EventsScreen() {
   const { colors, isDark } = useAppTheme();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const [refreshing, setRefreshing] = useState(false);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+
+  // iPad layout: 2 columns when width > 600
+  const isTablet = width > 600;
+  const cardGap = 12;
 
   const [fontsLoaded] = useFonts({
     Montserrat_400Regular,
@@ -529,9 +535,21 @@ export default function EventsScreen() {
 
     return (
       <View style={{ paddingHorizontal: 20 }}>
-        {events.map((event) => (
-          <EventCard key={event.id} event={event} />
-        ))}
+        {isTablet ? (
+          // iPad: 2-column grid layout
+          <View style={{ flexDirection: "row", flexWrap: "wrap", marginHorizontal: -cardGap / 2 }}>
+            {events.map((event) => (
+              <View key={event.id} style={{ width: "50%", paddingHorizontal: cardGap / 2 }}>
+                <EventCard event={event} />
+              </View>
+            ))}
+          </View>
+        ) : (
+          // iPhone: Single column
+          events.map((event) => (
+            <EventCard key={event.id} event={event} />
+          ))
+        )}
       </View>
     );
   };

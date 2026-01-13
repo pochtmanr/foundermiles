@@ -10,7 +10,9 @@ import {
   Linking,
   Pressable,
   Share,
+  useWindowDimensions,
 } from "react-native";
+import { Image } from "expo-image";
 import { StatusBar } from "expo-status-bar";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -50,9 +52,14 @@ const TERMS_OF_SERVICE_URL = "https://www.simnetiq.store/terms-of-service";
 export default function ProfileScreen() {
   const { colors, isDark } = useAppTheme();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const { toast } = useToast();
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [signingInProvider, setSigningInProvider] = useState(null);
+
+  // iPad layout: constrain button width
+  const isTablet = width > 600;
+  const maxButtonWidth = isTablet ? 400 : undefined;
 
   const user = useUser();
   const { signOut } = useAuthStore();
@@ -332,6 +339,18 @@ export default function ProfileScreen() {
             }}
             showsVerticalScrollIndicator={false}
           >
+            {/* Logo */}
+            <View style={{ alignItems: "center", marginBottom: 32 }}>
+              <Image
+                source={isDark
+                  ? require("../../../public/runclublogo.png")
+                  : require("../../../public/runclublogowhite.png")
+                }
+                style={{ width: 120, height: 120, borderRadius: 28 }}
+                contentFit="cover"
+              />
+            </View>
+
             {/* Header */}
             <View style={{ alignItems: "center", marginBottom: 48 }}>
               <Text
@@ -360,7 +379,7 @@ export default function ProfileScreen() {
             </View>
 
             {/* Sign In Buttons */}
-            <View style={{ marginBottom: 32 }}>
+            <View style={{ marginBottom: 32, alignItems: isTablet ? "center" : "stretch" }}>
               {/* Google Sign In */}
               <TouchableOpacity
                 onPress={handleGoogleSignIn}
@@ -376,6 +395,8 @@ export default function ProfileScreen() {
                   borderWidth: 1,
                   borderColor: colors.border,
                   opacity: isSigningIn && signingInProvider !== "google" ? 0.5 : 1,
+                  maxWidth: maxButtonWidth,
+                  width: "100%",
                 }}
               >
                 {isSigningIn && signingInProvider === "google" ? (
@@ -409,6 +430,8 @@ export default function ProfileScreen() {
                     alignItems: "center",
                     justifyContent: "center",
                     opacity: isSigningIn && signingInProvider !== "apple" ? 0.5 : 1,
+                    maxWidth: maxButtonWidth,
+                    width: "100%",
                   }}
                 >
                   {isSigningIn && signingInProvider === "apple" ? (
@@ -442,7 +465,20 @@ export default function ProfileScreen() {
                   lineHeight: 20,
                 }}
               >
-                By continuing, you agree to our Terms of Service and Privacy Policy
+                By continuing, you agree to our{" "}
+                <Text
+                  style={{ color: colors.accent, textDecorationLine: "underline" }}
+                  onPress={() => Linking.openURL(TERMS_OF_SERVICE_URL)}
+                >
+                  Terms of Service
+                </Text>
+                {" "}and{" "}
+                <Text
+                  style={{ color: colors.accent, textDecorationLine: "underline" }}
+                  onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
+                >
+                  Privacy Policy
+                </Text>
               </Text>
             </View>
           </ScrollView>
@@ -663,7 +699,7 @@ export default function ProfileScreen() {
                 color: colors.tertiary,
               }}
             >
-              FoundMiles v1.0.0
+              FoundMiles v1.0.2
             </Text>
           </View>
         </ScrollView>

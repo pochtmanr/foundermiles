@@ -3,7 +3,7 @@
     "name": "FoundMiles",
     "slug": "foundmiles",
     "scheme": "foundmiles",
-    "version": "1.0.1",
+    "version": "1.0.5",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
@@ -17,6 +17,8 @@
         "NSLocationAlwaysAndWhenInUseUsageDescription": "We need your location to track your runs in the background.",
         "NSLocationAlwaysUsageDescription": "We need your location to track your runs even when the app is in the background.",
         "NSMotionUsageDescription": "We use motion data to track your running activity and provide accurate step counting.",
+        "NSCameraUsageDescription": "FoundMiles uses your camera to take profile photos and event images. For example, you can capture a photo for your runner profile or snap a picture of the meeting location for your running event.",
+        "NSPhotoLibraryUsageDescription": "FoundMiles accesses your photo library to select images for your profile and running events. For example, you can choose an existing photo as your profile picture or select a banner image when creating a new running meetup.",
         "NSLocalNetworkUsageDescription": "This app uses the local network to connect to the development server.",
         "NSBonjourServices": ["_expo-go._tcp"],
         "UIBackgroundModes": ["location"]
@@ -69,7 +71,7 @@
       "expo-build-properties",
       [
         "expo-video",
-        { "supportsBackgroundPlayback": true, "supportsPictureInPicture": true }
+        { "supportsBackgroundPlayback": false, "supportsPictureInPicture": false }
       ],
       "expo-font",
       "expo-secure-store",

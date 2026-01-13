@@ -21,7 +21,7 @@
     <key>CFBundlePackageType</key>
     <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.1</string>
+    <string>1.0.5</string>
     <key>CFBundleSignature</key>
     <string>????</string>
     <key>CFBundleURLTypes</key>
@@ -35,7 +35,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>2</string>
+    <string>5</string>
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
     <key>LSMinimumSystemVersion</key>
@@ -54,13 +54,13 @@
       <string>_expo-go._tcp</string>
     </array>
     <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your calendars</string>
+    <string>FoundMiles can add running events to your calendar so you never miss a meetup. For example, when you join an event, it can be automatically added to your calendar with the location and time.</string>
     <key>NSCalendarsUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your calendars</string>
+    <string>FoundMiles can add running events to your calendar so you never miss a meetup. For example, when you join an event, it can be automatically added to your calendar with the location and time.</string>
     <key>NSCameraUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your camera</string>
+    <string>FoundMiles uses your camera to take profile photos and event images. For example, you can capture a photo for your runner profile or snap a picture of the meeting location for your running event.</string>
     <key>NSContactsUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your contacts</string>
+    <string>FoundMiles may use your contacts to help you invite friends to running events. Your contacts are never shared or uploaded without your permission.</string>
     <key>NSFaceIDUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your Face ID biometric data.</string>
     <key>NSLocalNetworkUsageDescription</key>
@@ -71,16 +71,14 @@
     <string>We need your location to track your runs even when the app is in the background.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>We need your location to track your runs and show nearby events.</string>
-    <key>NSMicrophoneUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your microphone</string>
     <key>NSMotionUsageDescription</key>
     <string>We use motion data to track your running activity and provide accurate step counting.</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your photos</string>
+    <string>FoundMiles accesses your photo library to select images for your profile and running events. For example, you can choose an existing photo as your profile picture or select a banner image when creating a new running meetup.</string>
     <key>NSRemindersFullAccessUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your reminders</string>
+    <string>FoundMiles can create reminders for upcoming running events. For example, you can set a reminder to prepare your gear before a scheduled run.</string>
     <key>NSRemindersUsageDescription</key>
-    <string>Allow $(PRODUCT_NAME) to access your reminders</string>
+    <string>FoundMiles can create reminders for upcoming running events. For example, you can set a reminder to prepare your gear before a scheduled run.</string>
     <key>NSUserActivityTypes</key>
     <array>
       <string>$(PRODUCT_BUNDLE_IDENTIFIER).expo.index_route</string>
@@ -91,7 +89,6 @@
     <array>
       <string>location</string>
       <string>fetch</string>
-      <string>audio</string>
     </array>
     <key>UILaunchStoryboardName</key>
     <string>SplashScreen</string>
